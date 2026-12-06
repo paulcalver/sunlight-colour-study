@@ -12,9 +12,9 @@ A work in progress.
 
 **[8minutes20.studio/sunlight-colour-study](https://8minutes20.studio/sunlight-colour-study)**
 
-![Exploded view of the sensor unit, with numbered parts: dome, sensor board, lid, seal ring and sensor retainer; the Blues Notecard and its antenna; the sled and carrier board; three side-port sensors; the housing; and the cell cradle, battery and solar panel.](media/sensor-exploded-view.png)
+![The daily colour grid: 24 days of London daylight, one cell per day, each a horizontal gradient from first light to last.](media/colour-grid.jpg)
 
-*The sensor unit, exploded. A design render, not to scale.*
+*The daily grid: one cell per day, each played from first light to last.*
 
 ## Status
 
@@ -27,6 +27,10 @@ The earlier Wi-Fi units are shelved. Their story is in the [archive](docs/archiv
 ## The unit
 
 A hand-built, solar-powered sensor in a 3D-printed housing. It measures the light itself, not the sky's appearance.
+
+![Exploded view of the sensor unit, with numbered parts: dome, sensor board, lid, seal ring and sensor retainer; the Blues Notecard and its antenna; the sled and carrier board; three side-port sensors; the housing; and the cell cradle, battery and solar panel.](media/sensor-exploded-view.png)
+
+*The sensor unit, exploded. A design render, not to scale.*
 
 - **Connection.** A Blues Notecard with a built-in global eSIM sends over the mobile network, so a unit does not depend on a Wi-Fi network being in range, and can go anywhere with a phone signal.
 - **Board.** A custom board carries an ESP32-S3 microcontroller, the battery charger, a fuel gauge and solar monitoring. The unit sleeps between readings and takes a reading every minute.
