@@ -33,8 +33,12 @@ The second generation changes how a unit is powered, connected and sensed. The p
 - **Connection.** A Blues Notecard with a built-in global eSIM sends over the mobile network, so a unit does not depend on a Wi-Fi network being in range.
 - **Board.** A custom board carries an ESP32-S3 microcontroller, the battery charger, a battery fuel gauge and solar monitoring. The unit sleeps between readings and wakes about once a minute.
 - **Batched sending.** Readings are queued on the unit and sent together, filed at the time they were taken, so the radio is on briefly rather than all day.
-- **Four sensors.** Each unit carries four OPT4048 sensors behind their own domes, read through a multiplexer. Each sensor is calibrated separately, and the server combines the four into a single blended reading for the grid.
+- **Four sensors.** Each unit carries four OPT4048 sensors, read through a multiplexer: one under the dome on top, and three on side ports facing east, south and west, each behind a diffuser. Each sensor is calibrated separately, and the server combines the four into a single blended reading for the grid.
 - **Housing.** A small solar panel is built into the housing, so the whole unit goes up on a single mount.
+
+![Exploded view of the sensor unit, with numbered parts: dome, sensor board, lid, seal ring and sensor retainer; the Blues Notecard and its antenna; the sled and carrier board; three side-port sensors; the housing; and the cell cradle, battery and solar panel.](../media/sensor-exploded-view.png)
+
+*The sensor unit, exploded. A design render, not to scale.*
 
 The first cellular unit is on trial in London. It has not yet been shown to run on its battery and panel alone, so its power figures are estimates until measured over a full run.
 
