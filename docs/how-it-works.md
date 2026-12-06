@@ -76,4 +76,4 @@ That reference comes from a direct comparison indoors, before a unit goes outsid
 
 The reference unit is never itself installed outdoors, so its own drift stays out of the loop.
 
-A check against the meter under real sun, which the studio light cannot stand in for, is still to be done. It is the test that shows whether the new optics have removed the UV error described in [The dome and UV](dome-and-uv.md) for good.
+A check against the meter under real sun, which the studio light cannot stand in for, is still to be done. It is the test that shows whether the new optics hold up outdoors.
