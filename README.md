@@ -50,7 +50,7 @@ The server blends the four readings into one colour per moment, which is what th
 
 On the server, correlated colour temperature (CCT) alone collapses a two-dimensional colour to a single number along the blackbody curve, discarding whether the light sits slightly green or slightly magenta of a true blackbody at that temperature. The server recovers that as **Duv**, computed from `x, y` using the CIE 1960 UCS transform and a closed-form fit to the Planckian locus (Ohno, 2011), accurate to a few parts in 10⁻⁴ across the daylight range. Each reading is also stamped with the sun's elevation and azimuth at that instant, so a colour can be read against time of day and season.
 
-The server averages readings into ten-minute samples, which is what the project page's grid is built from: one cell per London day, 06:00 to 20:00, each played from a flat first light colour as the day fills in.
+The server averages readings into ten-minute samples, which is what the project page's grid is built from: one cell per London day, each a gradient of the two hours at dawn.
 
 The colour you see is the measured chromaticity rendered as true colour, not a Kelvin-to-RGB approximation. `x, y` is converted to CIE XYZ at unit luminance, then to linear sRGB with the standard D65 primary matrix. Out-of-gamut negative values are clipped, and the result is normalised so the brightest channel reads full strength. Brightness is deliberately discarded, so the display is a pure colour comparison rather than an exposure match. sRGB gamma is applied and the three channels are rounded to 8 bits, giving the `hex` value.
 
