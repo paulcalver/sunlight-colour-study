@@ -20,7 +20,7 @@ A work in progress.
 
 One unit is running, on a London roof, and it feeds the daily grid. It is a trial: it is not yet proven on battery and solar alone, and its power figures are estimates until it has been measured over a full run.
 
-Still to do: check the calibration against the reference meter under real sun.
+In progress: checking the calibration against the reference meter under real sun.
 
 The earlier Wi-Fi units are shelved. Their story is in the [archive](docs/archive.md).
 
