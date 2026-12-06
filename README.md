@@ -38,7 +38,6 @@ A first unit is now the one feeding the London grid, on trial. It is not yet pro
 Each unit is a solar-powered, hand-built sensor: an OPT4048 tristimulus colour sensor under a diffusing dome, read by an Adafruit QT Py ESP32-S2 and published over MQTT. The server adds tint (Duv), solar position and a per-unit calibration, and renders the measured chromaticity as true colour for the grid.
 
 - [How it works](docs/how-it-works.md): hardware, the path from sensor to colour, and calibration.
-- [The dome and UV](docs/dome-and-uv.md): how the original dome fluoresced in sunlight and pushed readings about 1,000K too blue, and the fix.
 
 ## This repository
 
