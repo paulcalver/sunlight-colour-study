@@ -56,7 +56,7 @@ Each sensor is calibrated separately against a trusted physical reference, becau
 
 The reference comes from a direct comparison indoors, before a unit goes outside. In November 2026 the unit was set under a rented colour-tunable studio light (an ARRI SkyPanel S30-C) and read against a Lit Duo 1 colour meter, with each sensor facing the light in turn, stepping through the daylight range of colour temperatures and through green and magenta tints. Each of the four sensors was fitted on 18 reference points, giving errors of 39 to 51K. On a point held out of the fit, all four read within 26K of the meter.
 
-A check against the meter under real sun, which the studio light cannot stand in for, is still to be done.
+A check against the meter under real sun, which the studio light cannot stand in for, is currently in progress.
 
 ## Contact
 
