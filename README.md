@@ -42,8 +42,6 @@ The three side sensors each face a compass direction behind a flat diffuser and 
 
 The server blends the four readings into one colour per moment, which is what the grid shows. Each sensor's weight depends only on where the sun is and which way that sensor faces, so a sensor facing the sun counts for a lot and one facing away for almost nothing. The dome takes over at midday and at night. Under cloud, all four read nearly the same sky, so the blend barely moves. The mixing is done in CIE XYZ, not on colour temperature, which does not average properly: a 50/50 mix of 2000K and 6500K light is about 3225K when the light is mixed, but 4250K if you average the numbers. Brightness comes from the dome alone.
 
-The weights are starting values, to be tuned on real clear days. Estimating the unit's heading from its data, and allowing for a building or tree shading the sun, are planned but not built.
-
 ## From light to colour
 
 On the server, correlated colour temperature (CCT) alone collapses a two-dimensional colour to a single number along the blackbody curve, discarding whether the light sits slightly green or slightly magenta of a true blackbody at that temperature. The server recovers that as **Duv**, computed from `x, y` using the CIE 1960 UCS transform and a closed-form fit to the Planckian locus (Ohno, 2011), accurate to a few parts in 10⁻⁴ across the daylight range. Each reading is also stamped with the sun's elevation and azimuth at that instant, so a colour can be read against time of day and season.
