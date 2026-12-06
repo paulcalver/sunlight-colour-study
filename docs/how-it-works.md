@@ -42,13 +42,29 @@ The second generation changes how a unit is powered, connected and sensed. The p
 
 The first cellular unit is on trial in London. It has not yet been shown to run on its battery and panel alone, so its power figures are estimates until measured over a full run.
 
+## Why four sensors, and how they blend
+
+The Wi-Fi units had one sensor under a dome, and a dome reads the sky well when the sun is high. It reads it badly when the sun is low. A flat, upward-facing surface is lit by the sun in proportion to the sine of the sun's elevation: about 9% of the full beam at 5 degrees. So around dawn and dusk the dome mostly sees blue-grey sky light, while the warm colour of the sun itself is falling on the walls of the unit. For a project about the colour of sunlight, those are the moments that matter most.
+
+The cellular unit therefore adds three sensors on the sides of the housing, each facing a compass direction behind a flat diffuser and a small visor: east, south and west. Each one sees the low sun at a steep angle that the dome cannot.
+
+**Why south as well as east and west.** East and west cover sunrise and sunset. In a northern winter the sun stays low all day and sits in the south, and at 51°N both side sensors are more than 60 degrees away from it for about 58% of the winter daylight. At higher latitudes the gap is wider: about 80% at 60°N. The south sensor is within 60 degrees of the sun all day through the winter, so it closes that gap. This comes from sun geometry for a clear sky and a flat horizon, and it has not yet been measured on the roof.
+
+**One colour from four.** The server combines the four readings into a single colour for each moment, which is what the grid shows. The weight each sensor gets depends only on where the sun is and which way that sensor faces: the cosine of the angle between the sun and the sensor's normal, squared, so a sensor facing the sun counts for a lot and one facing away counts for almost nothing. The dome's weight grows with the sun's elevation and keeps a small floor, so it takes over at midday and at night. The weights add up to one, so nothing is counted twice, and they change smoothly through the day. Under cloud, all four sensors read nearly the same sky, so the blend barely moves without needing a special case.
+
+The mixing is done in CIE XYZ, with each sensor's colour first converted to the same brightness, not on colour temperature. Colour temperature does not average properly: a 50/50 mix of 2000K and 6500K light is about 4250K if you average the numbers, and about 3225K if you mix the light itself.
+
+Brightness (lux) comes from the dome alone, because it measures horizontal illuminance and keeps the readings comparable with the earlier units.
+
+The weighting constants are starting values, to be tuned on real clear days. The unit is assumed to face south, and a way to estimate its heading from the data is planned. A check for when a building or tree shades the sun from the sensor that faces it is also planned. Neither is built.
+
 ## Colour you see
 
 The colour in the daily grid and on the debug page is the sensor's measured chromaticity rendered as true colour, not a Kelvin-to-RGB approximation. `x, y` is converted to CIE XYZ at unit luminance, then to linear sRGB with the standard D65 primary matrix. Out-of-gamut negative values are clipped, and the result is normalised so the brightest channel reads full strength, brightness being deliberately discarded here, so the display is a pure colour comparison rather than an exposure match. sRGB gamma is applied and the three channels are rounded to 8 bits, giving the `hex` value.
 
 ## Calibration: computational
 
-A correction is fitted per sensor (four on a cellular unit) against a trusted physical reference and applied at ingest, the same stage Duv is already computed at. Since the September 2026 recalibration it is a 3×3 matrix on the raw CIE `x, y`, not two separate adjustments in mireds and Duv: these sensors' colour-temperature and tint errors interact (their tint response grows at warm colour temperatures), which two independent corrections cannot model. Held-out tests on 21 reference points per unit predict colour temperature to about 30 to 55K on the blackbody locus and Duv to about 0.001, against 135 to 260K and 0.003 to 0.005 for the earlier pair. Each of the four sensors on the first cellular unit was fitted the same way, on 18 reference points each. Raw values are never overwritten: the calibrated columns sit alongside them, so a fit can be refined or redone as more reference data comes in without losing anything.
+A correction is fitted per sensor (four on a cellular unit) against a trusted physical reference and applied at ingest, the same stage Duv is already computed at. Since the September 2026 recalibration it is a 3×3 matrix on the raw CIE `x, y`, not two separate adjustments in mireds and Duv: these sensors' colour-temperature and tint errors interact (their tint response grows at warm colour temperatures), which two independent corrections cannot model. Held-out tests on 21 reference points per unit predict colour temperature to about 30 to 55K on the blackbody locus and Duv to about 0.001, against 135 to 260K and 0.003 to 0.005 for the earlier pair. Each of the four sensors on the first cellular unit is fitted separately, because a flat diffuser with a visor does not respond like the dome. In November 2026 each was fitted on 18 reference points, giving errors of 39 to 51K. On a point held out of the fit, all four read within 26K of the meter. Raw values are never overwritten: the calibrated columns sit alongside them, so a fit can be refined or redone as more reference data comes in without losing anything.
 
 ## Calibration: physical
 

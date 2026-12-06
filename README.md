@@ -28,7 +28,7 @@ It is also built around a much smaller power budget:
 
 - **A custom board** carries an ESP32-S3 microcontroller, with the charger, battery gauge and solar monitoring on the same small board. It sleeps between readings.
 - **The radio sleeps.** Readings are queued on the unit and sent in batches, instead of holding a Wi-Fi connection open all day.
-- **Four colour sensors per unit.** Each is calibrated against the reference, and their readings are blended into one.
+- **Four colour sensors per unit.** One under the dome and one on each of three sides, so the low sun at dawn and dusk is read by a sensor that faces it. Each is calibrated against the reference, and the four are blended into one colour.
 - **All in one piece.** A small solar panel is built into the housing, so the whole unit goes up on a single mount.
 
 A first unit is now the one feeding the London grid, on trial. It is not yet proven on battery and solar alone, and power figures remain estimates until it has been measured over a full run.
