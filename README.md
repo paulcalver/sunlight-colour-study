@@ -12,7 +12,7 @@ A work in progress.
 
 **[8minutes20.studio/sunlight-colour-study](https://8minutes20.studio/sunlight-colour-study)**
 
-![The daily colour grid: 24 days of London daylight, from 12 November to 5 December 2026. Each day is a horizontal gradient from first light to last, labelled with its date and the times of sunrise and sunset.](media/colour-grid.jpg)
+![The daily colour grid: 24 days of London daylight, from 12 November to 5 December 2026. Each day is a horizontal gradient from first light to last, labelled with its date and the times of sunrise and sunset.](media/colour-grid-dec.jpg)
 
 *The daily grid: one cell per day, each played from first light to last, with sunrise and sunset times. Here, 12 November to 5 December 2026.*
 
