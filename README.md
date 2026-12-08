@@ -28,7 +28,7 @@ The earlier Wi-Fi units are shelved. Their story is in the [archive](docs/archiv
 
 A hand-built, solar-powered sensor in a 3D-printed housing. It measures the light itself, not the sky's appearance.
 
-![Exploded view of the sensor unit, with numbered parts: dome, sensor board, lid, seal ring and sensor retainer; the Blues Notecard and its antenna; the sled and carrier board; three side-port sensors; the housing; and the cell cradle, battery and solar panel.](media/sensor-exploded-view.png)
+![Exploded view of the sensor unit, with numbered parts: dome, sensor board, lid, seal ring and sensor retainer; the Blues Notecard and its antenna; the sled and carrier board; three side-port sensors; the housing; and the cell cradle, battery and solar panel.](media/sensor-exploded-view-rev-f.png)
 
 *The sensor unit, exploded. A design render, not to scale.*
 
