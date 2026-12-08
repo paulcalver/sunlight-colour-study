@@ -18,7 +18,7 @@ A work in progress.
 
 ## Status
 
-One unit is running, on a London roof, and it feeds the daily grid. It is a trial: it is not yet proven on battery and solar alone, and its power figures are estimates until it has been measured over a full run.
+One unit is running, on a London roof, and it feeds the daily grid. It is a trial: it is not yet proven on battery and solar alone, and its power figures are estimates until it has been measured over a full run. The unit on the roof is an early build from off-the-shelf boards; the design shown below is the next one.
 
 In progress: checking the calibration against the reference meter under real sun.
 
